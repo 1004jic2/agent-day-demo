@@ -1,0 +1,4 @@
+{
+  "request": { "method": "GET", "url": "/quality-standards/kpis" },
+  "response": { "status": 200, "bodyFileName": "kpis.json", "headers": { "Content-Type": "application/json" } }
+}
