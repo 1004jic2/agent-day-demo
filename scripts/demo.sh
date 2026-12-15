@@ -11,7 +11,8 @@ if curl -s -o /dev/null --max-time 3 "http://localhost:$port"; then
   echo "the app already answers on port $port"
   exit 0
 fi
-nohup setsid yarn --cwd app dev --hostname 0.0.0.0 --port "$port" > .scratch/app.log 2>&1 < /dev/null &
+# The chat SDK ships its own runtime; an inherited COPILOT_CLI_PATH can point at a different protocol version.
+nohup setsid env -u COPILOT_CLI_PATH yarn --cwd app dev --hostname 0.0.0.0 --port "$port" > .scratch/app.log 2>&1 < /dev/null &
 for _ in $(seq 60); do
   curl -s -o /dev/null --max-time 3 "http://localhost:$port" && { echo "the app answers on port $port"; exit 0; }
   sleep 2
